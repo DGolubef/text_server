@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просмотр текста</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 4px; /* Легкое скругление для эффекта листа бумаги */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 800px;
+            min-height: 60vh;
+        }
+
+        header {
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: #95a5a6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .text-content {
+            line-height: 1.6;
+            color: #2c3e50;
+            white-space: pre-wrap; /* Сохраняет отступы и переносы строк */
+            word-wrap: break-word;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="paper">
+        <header>
+            <h1>Ваш текст</h1>
+            <span class="badge">Сохранен</span>
+        </header>
+        
+        <div class="text-content">
+            {{ pastebin_text }}
+        </div>
+    </main>
+
+</body>
+</html>

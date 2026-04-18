@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ссылка готова</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: #2d3436;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Группа для ссылки и кнопки */
+        .copy-wrapper {
+            display: flex;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        #linkInput {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #007bff;
+            outline: none;
+            padding-left: 8px;
+        }
+
+        .btn-copy {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .btn-copy:hover { background-color: #0056b3; }
+        .btn-copy:active { transform: scale(0.95); }
+
+        .btn-back {
+            display: inline-block;
+            text-decoration: none;
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+        
+        /* Уведомление об успехе */
+        .copy-status {
+            font-size: 0.8rem;
+            color: #27ae60;
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ваша ссылка готова!</h1>
+        
+        <div class="copy-wrapper">
+            <input type="text" value="{{ link }}" id="linkInput" readonly>
+            <button class="btn-copy" onclick="copyLink()">Копировать</button>
+        </div>
+        
+        <div id="status" class="copy-status">Скопировано в буфер!</div>
+
+        <a href="/" class="btn-back">← Создать ещё один текст</a>
+    </div>
+
+    <script>
+        function copyLink() {
+            const linkInput = document.getElementById("linkInput");
+            const status = document.getElementById("status");
+
+            // Копирование текста
+            linkInput.select();
+            linkInput.setSelectionRange(0, 99999); // Для мобильных устройств
+            navigator.clipboard.writeText(linkInput.value);
+
+            // Показ уведомления
+            status.style.display = "block";
+            
+            // Скрыть уведомление через 2 секунды
+            setTimeout(() => {
+                status.style.display = "none";
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
